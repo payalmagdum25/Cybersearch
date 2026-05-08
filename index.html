@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cyberpunk Google Anti-Gravity Web Application">
+    <title>Google Anti-Gravity | Cyberpunk</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+    
+    <div id="ui-container" class="pre-physics">
+        <h1 class="logo-container">
+            <span class="g-blue physics-element">G</span>
+            <span class="o-red physics-element">o</span>
+            <span class="o-yellow physics-element">o</span>
+            <span class="g-blue physics-element">g</span>
+            <span class="l-green physics-element">l</span>
+            <span class="e-red physics-element">e</span>
+        </h1>
+        
+        <div class="search-bar physics-element">
+            <input type="text" placeholder="Search the matrix..." id="search-input">
+        </div>
+        
+        <div class="buttons-container physics-element">
+            <button class="btn" id="btn-search">Google Search</button>
+            <button class="btn" id="btn-lucky">I'm Feeling Cyber</button>
+        </div>
+    </div>
+
+    <!-- Matter.js Physics Engine -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

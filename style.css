@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #050505;
+    color: #0ff;
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+#bg-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+#ui-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    pointer-events: none; /* Container passes clicks */
+}
+
+/* Before physics starts, keep them static */
+#ui-container.pre-physics {
+    position: relative;
+    height: 100vh;
+}
+
+#ui-container.pre-physics .physics-element {
+    position: relative;
+}
+
+/* When physics starts, elements become absolute */
+.physics-element {
+    pointer-events: auto; /* Enable interaction for elements */
+    user-select: none;
+    will-change: transform, top, left;
+    transform-origin: center center;
+}
+
+.logo-container {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 6rem;
+    font-weight: 900;
+    display: flex;
+    gap: 8px;
+    margin-bottom: 30px;
+    letter-spacing: -2px;
+}
+
+.logo-container span {
+    display: inline-block;
+    filter: drop-shadow(0 0 10px currentColor);
+}
+
+.g-blue { color: #0ff; text-shadow: 0 0 15px #0ff; }
+.o-red { color: #f0f; text-shadow: 0 0 15px #f0f; }
+.o-yellow { color: #ff0; text-shadow: 0 0 15px #ff0; }
+.l-green { color: #0f0; text-shadow: 0 0 15px #0f0; }
+.e-red { color: #f0f; text-shadow: 0 0 15px #f0f; }
+
+.search-bar {
+    width: 600px;
+    max-width: 90vw;
+    background: rgba(0, 20, 20, 0.7);
+    border: 2px solid #0ff;
+    border-radius: 30px;
+    padding: 12px 25px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4), inset 0 0 10px rgba(0, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+}
+
+.search-bar input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #0ff;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1.2rem;
+    outline: none;
+    text-shadow: 0 0 5px #0ff;
+}
+
+.search-bar input::placeholder {
+    color: rgba(0, 255, 255, 0.5);
+    text-shadow: none;
+}
+
+.buttons-container {
+    margin-top: 30px;
+    display: flex;
+    gap: 20px;
+}
+
+.btn {
+    background: rgba(0, 255, 255, 0.05);
+    border: 1px solid #0ff;
+    color: #0ff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.btn:hover {
+    background: rgba(0, 255, 255, 0.2);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.8), inset 0 0 10px rgba(0, 255, 255, 0.4);
+    transform: scale(1.05) translateY(-2px);
+    text-shadow: 0 0 8px #0ff;
+}
+
+@media (max-width: 768px) {
+    .logo-container {
+        font-size: 4rem;
+    }
+    .search-bar {
+        width: 90vw;
+    }
+    .buttons-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
